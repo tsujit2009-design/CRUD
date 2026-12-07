@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Delete Student</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    a { color: #0066cc; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Delete {{ student.name }}?</h1>
+  <p>Roll No: {{ student.roll_no }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete</button>
+    <a href="{% url 'student_list' %}">Cancel</a>
+  </form>
+</body>
+</html>
